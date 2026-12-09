@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.log
+*.log.trace.csv
+*.bin
+tmp/
+results/received_*
+results/sender_*
+results/receiver_*

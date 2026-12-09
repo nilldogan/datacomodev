@@ -213,26 +213,34 @@ def main():
     windows = [1, 2, 4, 8, 16, 32, 64]
     window_series = []
     window_rows = [["N", "GBN kbps", "GBN retx/pkt", "SR kbps", "SR retx/pkt"]]
+    window_data = {}
     for proto in ("gbn", "sr"):
         pts=[]
         for n in windows:
             sub=[r for r in rows if r["proto"]==proto and r["loss"]==.05 and r["window"]==n]
-            pts.append((n, mean(sub,"throughput_kbps")))
+            value = mean(sub,"throughput_kbps") if sub else None
+            window_data[(proto, n)] = (value, mean(sub,"retx_per_delivered_packet") if sub else None)
+            pts.append((n, value))
         window_series.append((proto.upper(),pts))
     for n in windows:
         gbn=[r for r in rows if r["proto"]=="gbn" and r["loss"]==.05 and r["window"]==n]
         sr=[r for r in rows if r["proto"]=="sr" and r["loss"]==.05 and r["window"]==n]
-        window_rows.append([str(n),f"{mean(gbn,'throughput_kbps'):.1f}",
-                            f"{mean(gbn,'retx_per_delivered_packet'):.2f}",
-                            f"{mean(sr,'throughput_kbps'):.1f}",
-                            f"{mean(sr,'retx_per_delivered_packet'):.2f}"])
-    gbn_by_n={n: mean([r for r in rows if r["proto"]=="gbn" and r["loss"]==.05 and r["window"]==n],"throughput_kbps") for n in windows}
-    sr_by_n={n: mean([r for r in rows if r["proto"]=="sr" and r["loss"]==.05 and r["window"]==n],"throughput_kbps") for n in windows}
-    peak_sr=max(sr_by_n.values())
-    near_peak=[n for n in windows if sr_by_n[n] >= .95*peak_sr]
-    sr_plateau=min(near_peak) if near_peak else windows[-1]
-    peak_gbn_n=max(gbn_by_n,key=gbn_by_n.get)
-    window_explanation=(f"Selective Repeat reaches at least 95% of its measured peak by N={sr_plateau}; after that, a larger window adds little because the path is already kept busy. The bandwidth-delay product is the number of packets the path can carry during one RTT, approximately (rate x RTT) / 8000 for 1000-byte packets. The measured GBN peak occurs at N={peak_gbn_n}; random delay creates reordering, so larger GBN windows can also cause more packets to be discarded and retransmitted instead of producing a smooth increase.")
+        g, s = window_data[("gbn", n)], window_data[("sr", n)]
+        window_rows.append([str(n),
+                            f"{g[0]:.1f}" if g[0] is not None else "not run",
+                            f"{g[1]:.2f}" if g[1] is not None else "—",
+                            f"{s[0]:.1f}" if s[0] is not None else "not run",
+                            f"{s[1]:.2f}" if s[1] is not None else "—"])
+    measured_gbn={n:v[0] for (proto,n),v in window_data.items() if proto=="gbn" and v[0] is not None}
+    measured_sr={n:v[0] for (proto,n),v in window_data.items() if proto=="sr" and v[0] is not None}
+    if len(measured_gbn) == len(windows) and len(measured_sr) == len(windows):
+        peak_sr=max(measured_sr.values())
+        near_peak=[n for n in windows if measured_sr[n] >= .95*peak_sr]
+        sr_plateau=min(near_peak) if near_peak else windows[-1]
+        peak_gbn_n=max(measured_gbn,key=measured_gbn.get)
+        window_explanation=(f"Selective Repeat reaches at least 95% of its measured peak by N={sr_plateau}. The bandwidth-delay product is the number of packets the path can carry during one RTT, approximately (rate x RTT) / 8000 for 1000-byte packets. The measured GBN peak occurs at N={peak_gbn_n}; random delay creates reordering, so larger windows can cause more retransmissions.")
+    else:
+        window_explanation=(f"Only N={', '.join(map(str, sorted(measured_gbn)))} was measured for both protocols in this experiment. The remaining requested window sizes (4, 8, 32, and 64) are marked not run; therefore this partial sweep cannot identify the bandwidth-delay product or a saturation point. The measured values show the behavior for the completed windows only.")
     story += [Paragraph("Throughput versus window size (p=0.05)", styles["H1x"]),
               LinePlot("Window size comparison", "Window size N (log2 scale)",
                        "Throughput (kbps)", window_series, [(n,str(n)) for n in windows], log2=True),
@@ -258,20 +266,16 @@ def main():
         with bonus_path.open(newline="") as f:
             bonus=list(csv.DictReader(f))
         delays=sorted({int(r["delay_ms"]) for r in bonus})
-        max_sample=max((int(r["sample"]) for r in bonus),default=1)
         bonus_series=[]
-        for delay in delays:
-            for field,label in (("rtt_seconds","RTT"),("timeout_seconds","RTO")):
-                by_sample=defaultdict(list)
-                for row in bonus:
-                    if int(row["delay_ms"])==delay:
-                        by_sample[int(row["sample"])].append(float(row[field]))
-                pts=[(i, sum(by_sample[i])/len(by_sample[i]) if i in by_sample else None)
-                     for i in range(1,max_sample+1)]
-                bonus_series.append((f"{delay} ms {label}",pts))
-        story.append(LinePlot("Measured RTT and adaptive timeout", "Sample number",
+        for field,label in (("rtt_seconds","Mean RTT"),("timeout_seconds","Mean RTO")):
+            pts=[]
+            for delay in delays:
+                values=[float(row[field]) for row in bonus if int(row["delay_ms"])==delay]
+                pts.append((delay, sum(values)/len(values) if values else None))
+            bonus_series.append((label,pts))
+        story.append(LinePlot("Mean RTT and adaptive timeout", "Configured one-way delay (ms)",
                               "Seconds", bonus_series,
-                              [(i,str(i)) for i in range(1,max_sample+1)]))
+                              [(d,str(d)) for d in delays]))
     else:
         story.append(Paragraph("Run bonus_timeout_plot.py to generate the timeout trace and plot.", styles["Bodyx"]))
     story += [Paragraph("The timeout increases when measured RTT rises and settles as the estimator receives more clean samples. A larger timeout than RTT is expected because the deviation term adds a safety margin. Retransmitted packets are excluded from RTT estimation, so timeout events do not feed ambiguous samples back into the estimator.", styles["Bodyx"]),

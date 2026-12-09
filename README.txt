@@ -42,6 +42,8 @@ Part 5 measurements
 The full experiment takes a while because Stop-and-Wait waits for an ACK for
 every packet and each configuration is repeated with three seeds. Run:
   python3 run_experiments.py --outdir results --seeds 1 2 3
+If interrupted after results.csv has started, add --resume to continue:
+  python3 run_experiments.py --outdir results --seeds 1 2 3 --resume
 It creates a seeded 2 MB test file, checks every received file byte-for-byte,
 and writes measurements.csv plus throughput_vs_loss.svg and
 throughput_vs_window.svg in results/.

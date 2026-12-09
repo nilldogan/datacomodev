@@ -58,15 +58,15 @@ def main():
         writer.writerow(["delay_ms", "seed", "sample", "rtt_seconds", "timeout_seconds"])
         writer.writerows(points)
     series = []
-    sample_ticks = None
-    for delay in args.delays:
-        selected = [p for p in points if p[0] == delay]
-        for measure_index, measure_name in ((3, "RTT"), (4, "RTO")):
-            series.append((f"delay={delay} ms {measure_name}",
-                           [(i, p[measure_index]) for i, p in enumerate(selected)]))
-        sample_ticks = [(i, str(i+1)) for i in range(max((len(s[1]) for s in series), default=0))]
-    line_plot(root / "bonus_timeout.svg", "Adaptive timeout follows measured RTT",
-              "Acknowledged packet sample", "Seconds", series, sample_ticks or [(0, "1")])
+    for measure_index, measure_name in ((3, "Mean RTT"), (4, "Mean RTO")):
+        by_delay = []
+        for delay in args.delays:
+            values = [p[measure_index] for p in points if p[0] == delay]
+            by_delay.append((delay, sum(values) / len(values) if values else None))
+        series.append((measure_name, by_delay))
+    line_plot(root / "bonus_timeout.svg", "Adaptive timeout versus configured delay",
+              "One-way delay setting (ms)", "Mean seconds", series,
+              [(d, str(d)) for d in args.delays])
 
 
 if __name__ == "__main__":
