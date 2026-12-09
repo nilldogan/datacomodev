@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="30" text-anchor="middle" font-family="Arial" font-size="19">Adaptive timeout follows measured RTT</text>
+<line x1="78" y1="58.0" x2="734" y2="58.0" stroke="#dddddd"/>
+<text x="68" y="62.0" text-anchor="end" font-family="Arial" font-size="11">0.102</text>
+<line x1="78" y1="125.2" x2="734" y2="125.2" stroke="#dddddd"/>
+<text x="68" y="129.2" text-anchor="end" font-family="Arial" font-size="11">0.0816</text>
+<line x1="78" y1="192.4" x2="734" y2="192.4" stroke="#dddddd"/>
+<text x="68" y="196.4" text-anchor="end" font-family="Arial" font-size="11">0.0612</text>
+<line x1="78" y1="259.6" x2="734" y2="259.6" stroke="#dddddd"/>
+<text x="68" y="263.6" text-anchor="end" font-family="Arial" font-size="11">0.0408</text>
+<line x1="78" y1="326.8" x2="734" y2="326.8" stroke="#dddddd"/>
+<text x="68" y="330.8" text-anchor="end" font-family="Arial" font-size="11">0.0204</text>
+<line x1="78" y1="394.0" x2="734" y2="394.0" stroke="#dddddd"/>
+<text x="68" y="398.0" text-anchor="end" font-family="Arial" font-size="11">0</text>
+<line x1="78" y1="58" x2="78" y2="394" stroke="#333"/>
+<line x1="78" y1="394" x2="734" y2="394" stroke="#333"/>
+<line x1="78.0" y1="394" x2="78.0" y2="399" stroke="#333"/>
+<text x="78.0" y="417" text-anchor="middle" font-family="Arial" font-size="11">1</text>
+<line x1="143.6" y1="394" x2="143.6" y2="399" stroke="#333"/>
+<text x="143.6" y="417" text-anchor="middle" font-family="Arial" font-size="11">2</text>
+<line x1="209.2" y1="394" x2="209.2" y2="399" stroke="#333"/>
+<text x="209.2" y="417" text-anchor="middle" font-family="Arial" font-size="11">3</text>
+<line x1="274.8" y1="394" x2="274.8" y2="399" stroke="#333"/>
+<text x="274.8" y="417" text-anchor="middle" font-family="Arial" font-size="11">4</text>
+<line x1="340.4" y1="394" x2="340.4" y2="399" stroke="#333"/>
+<text x="340.4" y="417" text-anchor="middle" font-family="Arial" font-size="11">5</text>
+<line x1="406.0" y1="394" x2="406.0" y2="399" stroke="#333"/>
+<text x="406.0" y="417" text-anchor="middle" font-family="Arial" font-size="11">6</text>
+<line x1="471.6" y1="394" x2="471.6" y2="399" stroke="#333"/>
+<text x="471.6" y="417" text-anchor="middle" font-family="Arial" font-size="11">7</text>
+<line x1="537.2" y1="394" x2="537.2" y2="399" stroke="#333"/>
+<text x="537.2" y="417" text-anchor="middle" font-family="Arial" font-size="11">8</text>
+<line x1="602.8" y1="394" x2="602.8" y2="399" stroke="#333"/>
+<text x="602.8" y="417" text-anchor="middle" font-family="Arial" font-size="11">9</text>
+<line x1="668.4" y1="394" x2="668.4" y2="399" stroke="#333"/>
+<text x="668.4" y="417" text-anchor="middle" font-family="Arial" font-size="11">10</text>
+<line x1="734.0" y1="394" x2="734.0" y2="399" stroke="#333"/>
+<text x="734.0" y="417" text-anchor="middle" font-family="Arial" font-size="11">11</text>
+<text x="406.0" y="455" text-anchor="middle" font-family="Arial" font-size="13">Acknowledged packet sample</text>
+<text x="18" y="226.0" text-anchor="middle" transform="rotate(-90 18 226.0)" font-family="Arial" font-size="13">Seconds</text>
+<polyline points="78.0,393.1 143.6,392.8 209.2,392.6 274.8,392.3 340.4,392.0 406.0,391.7 471.6,391.4 537.2,391.1 602.8,390.9 668.4,390.6 734.0,390.4" fill="none" stroke="#1769aa" stroke-width="2"/>
+<circle cx="78.0" cy="393.1" r="3" fill="#1769aa"/>
+<circle cx="143.6" cy="392.8" r="3" fill="#1769aa"/>
+<circle cx="209.2" cy="392.6" r="3" fill="#1769aa"/>
+<circle cx="274.8" cy="392.3" r="3" fill="#1769aa"/>
+<circle cx="340.4" cy="392.0" r="3" fill="#1769aa"/>
+<circle cx="406.0" cy="391.7" r="3" fill="#1769aa"/>
+<circle cx="471.6" cy="391.4" r="3" fill="#1769aa"/>
+<circle cx="537.2" cy="391.1" r="3" fill="#1769aa"/>
+<circle cx="602.8" cy="390.9" r="3" fill="#1769aa"/>
+<circle cx="668.4" cy="390.6" r="3" fill="#1769aa"/>
+<circle cx="734.0" cy="390.4" r="3" fill="#1769aa"/>
+<line x1="94" y1="66" x2="116" y2="66" stroke="#1769aa" stroke-width="3"/>
+<text x="122" y="70" font-family="Arial" font-size="11">delay=0 ms RTT</text>
+<polyline points="78.0,361.1 143.6,361.1 209.2,361.1 274.8,361.1 340.4,361.1 406.0,361.1 471.6,361.1 537.2,361.1 602.8,361.1 668.4,361.1 734.0,361.1" fill="none" stroke="#d1495b" stroke-width="2"/>
+<circle cx="78.0" cy="361.1" r="3" fill="#d1495b"/>
+<circle cx="143.6" cy="361.1" r="3" fill="#d1495b"/>
+<circle cx="209.2" cy="361.1" r="3" fill="#d1495b"/>
+<circle cx="274.8" cy="361.1" r="3" fill="#d1495b"/>
+<circle cx="340.4" cy="361.1" r="3" fill="#d1495b"/>
+<circle cx="406.0" cy="361.1" r="3" fill="#d1495b"/>
+<circle cx="471.6" cy="361.1" r="3" fill="#d1495b"/>
+<circle cx="537.2" cy="361.1" r="3" fill="#d1495b"/>
+<circle cx="602.8" cy="361.1" r="3" fill="#d1495b"/>
+<circle cx="668.4" cy="361.1" r="3" fill="#d1495b"/>
+<circle cx="734.0" cy="361.1" r="3" fill="#d1495b"/>
+<line x1="264" y1="66" x2="286" y2="66" stroke="#d1495b" stroke-width="3"/>
+<text x="292" y="70" font-family="Arial" font-size="11">delay=0 ms RTO</text>
+<circle cx="78.0" cy="294.0" r="3" fill="#2a9d8f"/>
+<line x1="434" y1="66" x2="456" y2="66" stroke="#2a9d8f" stroke-width="3"/>
+<text x="462" y="70" font-family="Arial" font-size="11">delay=20 ms RTT</text>
+<circle cx="78.0" cy="94.0" r="3" fill="#ed9b40"/>
+<line x1="94" y1="88" x2="116" y2="88" stroke="#ed9b40" stroke-width="3"/>
+<text x="122" y="92" font-family="Arial" font-size="11">delay=20 ms RTO</text>
+</svg>

@@ -1,0 +1,19 @@
+Focused transfer checks (1,000,000-byte random input)
+
+Stop-and-Wait, --loss 0.1 --corrupt 0.05 --delay 20, timeout 0.2:
+  SUMMARY bytes=1000000 time=94.936 throughput_kbps=84.267 sent=1390 retx=340
+  received size: 1000000; SHA-256 matched the input.
+
+Go-Back-N, same impairment settings, window=8:
+  SUMMARY bytes=1000000 time=144.999 throughput_kbps=55.173 sent=6721 retx=5721
+  received size: 1000000; SHA-256 matched the input.
+
+Selective Repeat, same impairment settings, window=8:
+  SUMMARY bytes=1000000 time=35.481 throughput_kbps=225.471 sent=1390 retx=390
+  received size: 1000000; SHA-256 matched the input.
+
+Selective Repeat sequence-space demonstration, --seqbits 3 --loss 0.2:
+  window=4: bytes=1000000; SHA-256 matched the input.
+  window=5: bytes=1000000; SHA-256 did not match the input.
+
+Part 1 tests: all three unittest checks passed.
