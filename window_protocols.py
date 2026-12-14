@@ -36,7 +36,7 @@ def send_window(args, proto):
     if trace:
         trace.write("sample,rtt_seconds,timeout_seconds\n")
     try:
-        with open(args.log, "w") as log:
+        with open(args.log, "a") as log:
             while base < len(packets):
                 while next_to_send < len(packets) and next_to_send < base + args.window:
                     packet = packets[next_to_send]
@@ -164,7 +164,7 @@ def receive_window(args, proto):
     buffer = {}
     started = time.monotonic()
     try:
-        with open(args.out, "wb") as output, open(args.log, "w") as log:
+        with open(args.out, "wb") as output, open(args.log, "a") as log:
             while True:
                 raw, address = sock.recvfrom(2048)
                 try:
